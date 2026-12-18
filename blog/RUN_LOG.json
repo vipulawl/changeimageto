@@ -1,12 +1,204 @@
 {
   "_meta": {
-    "total_runs": 12,
-    "successful_runs": 12,
+    "total_runs": 13,
+    "successful_runs": 13,
     "failed_runs": 0,
-    "last_updated": "2026-06-16",
+    "last_updated": "2026-12-18",
     "note": "Runs 2026-05-31 through 2026-06-07 were not logged at runtime; reconstructed from CONTENT_LOG. From 2026-06-09 onward, entries written automatically."
   },
   "runs": [
+    {
+      "run_id": "2026-12-18",
+      "date": "2026-12-18",
+      "started_at": "2026-12-18T11:07:28Z",
+      "completed_at": "2026-12-18T11:12:10Z",
+      "duration_minutes": 4.7,
+      "status": "success",
+      "action_type": "UPDATE",
+      "priority_level": "A",
+      "article_slug": "change-image-background-color-online",
+      "article_title": "Change Image Background Color Online Free — No Signup 2026",
+      "target_keyword": "change image background color online",
+      "cluster": "background-color-change",
+      "gsc_signal": {
+        "position": 57.5,
+        "impressions": 1643,
+        "clicks": 1,
+        "ctr": 0.06
+      },
+      "pr_url": "https://github.com/vipulawl/changeimageto/pull/21",
+      "pr_number": 21,
+      "article_size_bytes": 24435,
+      "steps": [
+        {
+          "step": 1,
+          "name": "Load memory",
+          "status": "success",
+          "llm_calls": 3,
+          "tool_calls": [
+            {
+              "tool": "bash curl (token file)",
+              "status": "failed",
+              "result": "token file not present in sandbox"
+            },
+            {
+              "tool": "github_mcp.get_file_contents CONTENT_LOG.json",
+              "status": "success",
+              "result": "15 articles"
+            },
+            {
+              "tool": "github_mcp.get_file_contents GSC_CACHE.json",
+              "status": "success",
+              "result": "cached_at 2026-06-12 (189 days old)"
+            },
+            {
+              "tool": "github_mcp.get_file_contents STRATEGY.json",
+              "status": "success",
+              "result": "11 clusters"
+            },
+            {
+              "tool": "sellonllm.find_ranking_opportunities",
+              "status": "failed",
+              "result": "no GSC access to sc-domain:changeimageto.com"
+            },
+            {
+              "tool": "sellonllm.query_search_console x2",
+              "status": "failed",
+              "result": "no GSC access"
+            }
+          ],
+          "result": "Loaded stale cache; fresh GSC fallback unavailable",
+          "issues": [
+            "GSC cache 189 days old",
+            "GSC connector lacks access to changeimageto.com"
+          ]
+        },
+        {
+          "step": 2,
+          "name": "Pick action",
+          "status": "success",
+          "llm_calls": 1,
+          "tool_calls": [],
+          "result": "Priority A: change-image-background-color-online (pos 57.5, 1643 impr, 0.06% CTR, lock expired)",
+          "issues": []
+        },
+        {
+          "step": 3,
+          "name": "Audit",
+          "status": "success",
+          "llm_calls": 2,
+          "tool_calls": [
+            {
+              "tool": "bash curl live page",
+              "status": "failed",
+              "result": "outbound fetch blocked"
+            },
+            {
+              "tool": "github_mcp.get_file_contents frontend/blog article",
+              "status": "success",
+              "result": "live file is ~100-word 2025 stub"
+            },
+            {
+              "tool": "WebSearch",
+              "status": "success",
+              "result": "page 1 = tool landing pages"
+            }
+          ],
+          "result": "Root cause: June rewrites committed to blog/ (not deployed) instead of frontend/blog/",
+          "issues": [
+            "previous rewrites never went live"
+          ]
+        },
+        {
+          "step": 4,
+          "name": "Write article",
+          "status": "success",
+          "llm_calls": 2,
+          "tool_calls": [
+            {
+              "tool": "bash assemble+validate",
+              "status": "success",
+              "result": "1157 words, 7 FAQs, JSON-LD valid"
+            }
+          ],
+          "result": "Rewritten article 24,435 bytes",
+          "issues": []
+        },
+        {
+          "step": 5,
+          "name": "Push PR",
+          "status": "success",
+          "llm_calls": 4,
+          "tool_calls": [
+            {
+              "tool": "GITHUB_GET_A_REFERENCE",
+              "status": "success",
+              "result": "main b3bc30f"
+            },
+            {
+              "tool": "GITHUB_CREATE_A_REFERENCE",
+              "status": "success",
+              "result": "branch created"
+            },
+            {
+              "tool": "GITHUB_CREATE_OR_UPDATE_FILE_CONTENTS article",
+              "status": "success",
+              "result": "28e49b2"
+            },
+            {
+              "tool": "GITHUB_CREATE_OR_UPDATE_FILE_CONTENTS CONTENT_LOG",
+              "status": "success",
+              "result": "9844e84 (via workbench)"
+            },
+            {
+              "tool": "GITHUB_CREATE_A_PULL_REQUEST",
+              "status": "success",
+              "result": "PR #21"
+            }
+          ],
+          "result": "PR #21 opened",
+          "issues": []
+        },
+        {
+          "step": 6,
+          "name": "Update content log",
+          "status": "success",
+          "llm_calls": 1,
+          "tool_calls": [],
+          "result": "Article entry health=updated, strategy note added",
+          "issues": []
+        },
+        {
+          "step": 7,
+          "name": "Update run log",
+          "status": "success",
+          "llm_calls": 1,
+          "tool_calls": [
+            {
+              "tool": "GITHUB_CREATE_OR_UPDATE_FILE_CONTENTS RUN_LOG",
+              "status": "success",
+              "result": "main"
+            }
+          ],
+          "result": "Prepended entry",
+          "issues": []
+        }
+      ],
+      "summary": {
+        "total_tool_calls": 24,
+        "successful_tool_calls": 18,
+        "failed_tool_calls": 6,
+        "total_llm_calls": 14,
+        "token_summary": {
+          "estimated_total_input": 45000,
+          "estimated_total_output": 12000,
+          "estimated_total": 57000,
+          "note": "Estimates via character count / 4."
+        },
+        "key_blocker": "GSC data 189 days stale and sellonllm GSC connector has no access to sc-domain:changeimageto.com; Friday strategy agent not running since 2026-06-12",
+        "fix_recommendation": "Reconnect GSC for changeimageto.com and re-enable the Friday strategy agent; merge or close PR #20; delete orphaned blog/*.html at repo root"
+      }
+    },
     {
       "run_id": "2026-06-16",
       "date": "2026-06-16",
