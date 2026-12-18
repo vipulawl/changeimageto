@@ -1,7 +1,7 @@
 {
   "_meta": {
     "description": "Single source of truth for changeimageto.com content strategy.",
-    "last_updated": "2026-06-15",
+    "last_updated": "2026-12-18",
     "last_strategy_review": "2026-06-12",
     "total_articles": 15,
     "next_strategy_review": "2026-06-19"
@@ -30,22 +30,22 @@
     {
       "date": "2026-06-06",
       "author": "daily-writer",
-      "note": "New article: facebook-image-sizes-2026. Social-media-resize cluster second spoke. Targets resize-image-for-facebook tool page (2922 impr at pos 14.67, CTR 1.27%). Skipped Priority A \u2014 both qualifying articles rewritten within past 7 days. Priority C chosen: natural cluster expansion."
+      "note": "New article: facebook-image-sizes-2026. Social-media-resize cluster second spoke. Targets resize-image-for-facebook tool page (2922 impr at pos 14.67, CTR 1.27%). Skipped Priority A — both qualifying articles rewritten within past 7 days. Priority C chosen: natural cluster expansion."
     },
     {
       "date": "2026-06-07",
       "author": "daily-writer",
-      "note": "New article: change-image-background-to-white-online. Priority B: GSC gap. Tool page change-image-background-to-white.html has 3764 impressions at pos 21.05, CTR 0.77% \u2014 no supporting blog article."
+      "note": "New article: change-image-background-to-white-online. Priority B: GSC gap. Tool page change-image-background-to-white.html has 3764 impressions at pos 21.05, CTR 0.77% — no supporting blog article."
     },
     {
       "date": "2026-06-08",
       "author": "daily-writer",
-      "note": "New article: how-to-check-image-quality-online. Priority B: GSC gap. image-quality-checker.html tool page has 7845 impressions at pos 9.89 \u2014 biggest traffic asset on the site with zero supporting blog article. Multiple related queries: image quality checker (353 impr), image resolution checker (218 impr), check image quality (154 impr), image quality tester (141 impr). Blog covers informational angle: what metrics mean, use-case thresholds (web/print/e-commerce), and fix tools. Priority A skipped: both qualifying articles protected by do-not-rewrite lock."
+      "note": "New article: how-to-check-image-quality-online. Priority B: GSC gap. image-quality-checker.html tool page has 7845 impressions at pos 9.89 — biggest traffic asset on the site with zero supporting blog article. Multiple related queries: image quality checker (353 impr), image resolution checker (218 impr), check image quality (154 impr), image quality tester (141 impr). Blog covers informational angle: what metrics mean, use-case thresholds (web/print/e-commerce), and fix tools. Priority A skipped: both qualifying articles protected by do-not-rewrite lock."
     },
     {
       "date": "2026-06-09",
       "author": "daily-writer",
-      "note": "New article: how-to-remove-gemini-watermark. Priority B: GSC gap. remove-gemini-watermark.html tool page has 1588 impressions at pos 20.14, CTR 8.0% \u2014 strong traffic asset with zero supporting blog article. Top queries: 'gemini watermark remover' (176 impr, pos 25.68), 'remove gemini watermark' (138 impr, pos 21.63), 'gemini logo remover' (98 impr, pos 23.8). Article covers what the Nano Banana watermark is, three removal methods (reverse alpha blending, AI smart removal, auto crop), privacy angle (all client-side), and tips. Priority A skipped: both qualifying articles protected by do-not-rewrite lock."
+      "note": "New article: how-to-remove-gemini-watermark. Priority B: GSC gap. remove-gemini-watermark.html tool page has 1588 impressions at pos 20.14, CTR 8.0% — strong traffic asset with zero supporting blog article. Top queries: 'gemini watermark remover' (176 impr, pos 25.68), 'remove gemini watermark' (138 impr, pos 21.63), 'gemini logo remover' (98 impr, pos 23.8). Article covers what the Nano Banana watermark is, three removal methods (reverse alpha blending, AI smart removal, auto crop), privacy angle (all client-side), and tips. Priority A skipped: both qualifying articles protected by do-not-rewrite lock."
     },
     {
       "date": "2026-06-10",
@@ -55,7 +55,7 @@
     {
       "date": "2026-06-11",
       "author": "daily-writer",
-      "note": "New article: linkedin-image-sizes-2026. Priority C: social-media-resize cluster third spoke. Priority A skipped (both qualifiers protected until 2026-07-01). Priority B skipped (all queries \u2265150 impr covered by existing articles or same SERP intent). LinkedIn is natural next cluster spoke after Instagram + Facebook. Covers personal profile, company page, posts (landscape/square/portrait), carousels, video thumbnails, and ads. Internal links to resize-image-for-instagram.html, upscale-image.html, image-quality-checker.html."
+      "note": "New article: linkedin-image-sizes-2026. Priority C: social-media-resize cluster third spoke. Priority A skipped (both qualifiers protected until 2026-07-01). Priority B skipped (all queries ≥150 impr covered by existing articles or same SERP intent). LinkedIn is natural next cluster spoke after Instagram + Facebook. Covers personal profile, company page, posts (landscape/square/portrait), carousels, video thumbnails, and ads. Internal links to resize-image-for-instagram.html, upscale-image.html, image-quality-checker.html."
     },
     {
       "date": "2026-06-12",
@@ -71,6 +71,11 @@
       "date": "2026-06-15",
       "author": "daily-writer",
       "note": "New article: youtube-thumbnail-size-2026. Priority C: social-media-resize cluster third spoke. Instagram (Jun 4) and Facebook (Jun 6) already published. YouTube is natural next spoke. Priority A skipped (both qualifiers protected until 2026-07-01). Priority B skipped (all queries >= 150 impr covered). Covers 1280x720 standard, 4K recommendation, Shorts safe zone, channel banner, profile picture. Internal links to bulk-image-resizer.html, resize-image-for-instagram.html, resize-image-for-facebook.html, image-quality-checker.html."
+    },
+    {
+      "date": "2026-12-18",
+      "author": "daily-writer",
+      "note": "Priority A UPDATE: change-image-background-color-online (cache: pos 57.5, 1643 impr, CTR 0.06%, worst CTR among pos>20/impr>500 pages; do-not-rewrite lock expired 2026-07-01). Found root cause: earlier rewrites (PR #6/#7) landed in blog/ instead of frontend/blog/, so they never went live. Rewrote the live file. WARNINGS: GSC_CACHE is 189 days old (2026-06-12) and the sellonllm GSC connector has no access to sc-domain:changeimageto.com, so no fresh data was available. Friday strategy agent appears to have stopped after 2026-06-12. PR #20 (image-resolution-checker-online-free) still open since 2026-06-16. Cannibalization flag: background-color cluster has many overlapping posts in frontend/blog (change-image-background-color.html, change-image-background-color-to-white.html, best-tools-change-image-background-color.html) — consider consolidating/canonicalizing."
     }
   ],
   "articles": [
@@ -172,7 +177,7 @@
     {
       "slug": "change-image-background-color-online",
       "url": "https://www.changeimageto.com/blog/change-image-background-color-online.html",
-      "title": "Change Image Background Color Online Free \u2014 No Signup (2026)",
+      "title": "Change Image Background Color Online Free — No Signup 2026",
       "target_keyword": "change image background color online",
       "cluster": "background-color-change",
       "type": "spoke",
@@ -180,18 +185,20 @@
         "change background color online",
         "change photo background color",
         "image background color changer",
-        "background color change free"
+        "background color change free",
+        "change background color of photo online free",
+        "background color changer online"
       ],
       "published": "2025-09-01",
-      "last_updated": "2026-06-02",
-      "gsc_position": 59.92,
-      "gsc_impressions": 1638,
+      "last_updated": "2026-12-18",
+      "gsc_position": 57.5,
+      "gsc_impressions": 1643,
       "gsc_clicks": 1,
       "gsc_ctr": 0.06,
-      "gsc_date": "2026-06-08",
+      "gsc_date": "2026-06-12",
       "status": "published",
       "health": "updated",
-      "notes": "Full rewrite June 2, 2026. Do not rewrite again before 2026-07-01."
+      "notes": "Dec 18 2026: Priority A rewrite pushed to frontend/blog/ (the live path). The June 1/2 rewrites (PR #6, #7) were committed to blog/ at repo root, which is not deployed, so the live page stayed a ~100-word 2025 stub — likely cause of pos 57.5. New version: ~1,150 words, Article+FAQPage JSON-LD, OG tags, color-by-destination table, edge-quality section, 7 FAQs. Do not rewrite again before 2027-02-01; re-measure after merge."
     },
     {
       "slug": "how-to-blur-image-in-figma",
@@ -267,7 +274,7 @@
     {
       "slug": "change-image-background-to-white-online",
       "url": "https://www.changeimageto.com/blog/change-image-background-to-white-online.html",
-      "title": "Change Image Background to White Online Free \u2014 No Signup",
+      "title": "Change Image Background to White Online Free — No Signup",
       "target_keyword": "change image background to white online",
       "cluster": "background-color-change",
       "type": "spoke",
@@ -291,7 +298,7 @@
     {
       "slug": "how-to-check-image-quality-online",
       "url": "https://www.changeimageto.com/blog/how-to-check-image-quality-online.html",
-      "title": "How to Check Image Quality Online Free \u2014 No Signup (2026)",
+      "title": "How to Check Image Quality Online Free — No Signup (2026)",
       "target_keyword": "how to check image quality online",
       "cluster": "image-quality",
       "type": "pillar",
@@ -318,7 +325,7 @@
     {
       "slug": "how-to-remove-gemini-watermark",
       "url": "https://www.changeimageto.com/blog/how-to-remove-gemini-watermark.html",
-      "title": "Remove Gemini Watermark Free Online \u2014 No Signup (2026)",
+      "title": "Remove Gemini Watermark Free Online — No Signup (2026)",
       "target_keyword": "remove gemini watermark",
       "cluster": "gemini-tools",
       "type": "pillar",
@@ -346,7 +353,7 @@
     {
       "slug": "how-to-change-image-background-online",
       "url": "https://www.changeimageto.com/blog/how-to-change-image-background-online.html",
-      "title": "How to Change Image Background Online Free \u2014 No Signup (2026)",
+      "title": "How to Change Image Background Online Free — No Signup (2026)",
       "target_keyword": "change image background online free",
       "cluster": "background-change",
       "type": "pillar",
@@ -401,7 +408,7 @@
     {
       "slug": "blur-photo-background-online-free",
       "url": "https://www.changeimageto.com/blog/blur-photo-background-online-free.html",
-      "title": "Blur Photo Background Online Free \u2014 No Signup (2026)",
+      "title": "Blur Photo Background Online Free — No Signup (2026)",
       "target_keyword": "blur photo background online free",
       "cluster": "image-blur",
       "type": "spoke",
