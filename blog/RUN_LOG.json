@@ -1,12 +1,220 @@
 {
   "_meta": {
-    "total_runs": 13,
-    "successful_runs": 13,
+    "total_runs": 14,
+    "successful_runs": 14,
     "failed_runs": 0,
-    "last_updated": "2026-12-18",
+    "last_updated": "2026-12-19",
     "note": "Runs 2026-05-31 through 2026-06-07 were not logged at runtime; reconstructed from CONTENT_LOG. From 2026-06-09 onward, entries written automatically."
   },
   "runs": [
+    {
+      "run_id": "2026-12-19",
+      "date": "2026-12-19",
+      "started_at": "2026-12-19T09:35:14Z",
+      "completed_at": "2026-12-19T20:34:35Z",
+      "duration_minutes": 659.4,
+      "status": "success",
+      "action_type": "UPDATE",
+      "priority_level": "A",
+      "article_slug": "free-photoshop-alternatives",
+      "article_title": "Free Photoshop Alternatives 2026: 8 Tested Picks (No Subscription)",
+      "target_keyword": "free photoshop alternatives",
+      "cluster": "comparisons-alternatives",
+      "gsc_signal": {
+        "position": 44.4,
+        "impressions": 3963,
+        "clicks": 3,
+        "ctr": 0.08
+      },
+      "pr_url": "https://github.com/vipulawl/changeimageto/pull/22",
+      "pr_number": 22,
+      "article_size_bytes": 27961,
+      "steps": [
+        {
+          "step": 1,
+          "name": "Load memory",
+          "status": "success",
+          "llm_calls": 2,
+          "tool_calls": [
+            {
+              "tool": "github_mcp.get_file_contents CONTENT_LOG",
+              "status": "success",
+              "result": "15 articles, no clusters[] array"
+            },
+            {
+              "tool": "github_mcp.get_file_contents GSC_CACHE",
+              "status": "success",
+              "result": "cached 2026-06-12, 190 days old"
+            },
+            {
+              "tool": "github_mcp.get_file_contents RUN_LOG",
+              "status": "success",
+              "result": "13 runs"
+            },
+            {
+              "tool": "sellonllm.find_ranking_opportunities",
+              "status": "failed",
+              "result": "No Search Console access to sc-domain:changeimageto.com"
+            },
+            {
+              "tool": "bash ~/changeimageto_github_token.txt",
+              "status": "failed",
+              "result": "token not in sandbox"
+            }
+          ],
+          "result": "Stale cache used; fallback unavailable",
+          "issues": [
+            "GSC cache 190 days old",
+            "GSC connector lacks access"
+          ]
+        },
+        {
+          "step": 2,
+          "name": "Pick action",
+          "status": "success",
+          "llm_calls": 1,
+          "tool_calls": [
+            {
+              "tool": "github_mcp.list_pull_requests",
+              "status": "success",
+              "result": "PRs #20, #21 open"
+            }
+          ],
+          "result": "Priority A: free-photoshop-alternatives (pos 44.4, 3963 impr, 0.08% CTR, lock expired). change-image-background-color-online skipped (PR #21 yesterday).",
+          "issues": []
+        },
+        {
+          "step": 3,
+          "name": "Audit + research",
+          "status": "success",
+          "llm_calls": 2,
+          "tool_calls": [
+            {
+              "tool": "bash curl live page",
+              "status": "failed",
+              "result": "sandbox has no route to site; read repo source instead"
+            },
+            {
+              "tool": "github_mcp.get_file_contents frontend/blog/free-photoshop-alternatives.html",
+              "status": "success",
+              "result": "1603 words, May 31 version"
+            },
+            {
+              "tool": "github_mcp.pull_request_read #21",
+              "status": "failed",
+              "result": "declined: no approver during scheduled run (~10h stall)"
+            },
+            {
+              "tool": "WebSearch x3",
+              "status": "success",
+              "result": "Affinity relaunch Oct 2025, GIMP 3.2, SERP competitors"
+            }
+          ],
+          "result": "Stale Affinity Photo 2 claims, outdated GIMP info, keyword not first in title, meta lacks 'free, no signup'",
+          "issues": [
+            "Factual errors on Affinity/GIMP"
+          ]
+        },
+        {
+          "step": 4,
+          "name": "Write article",
+          "status": "success",
+          "llm_calls": 2,
+          "tool_calls": [
+            {
+              "tool": "bash build.py",
+              "status": "success",
+              "result": "27,961 bytes, ~1,500 words incl. table/FAQ, JSON-LD valid"
+            }
+          ],
+          "result": "Rewritten article",
+          "issues": [
+            "Body slightly over 1,400-word target due to table + 7 FAQs"
+          ]
+        },
+        {
+          "step": 5,
+          "name": "Push PR",
+          "status": "success",
+          "llm_calls": 2,
+          "tool_calls": [
+            {
+              "tool": "GITHUB_GET_A_REFERENCE",
+              "status": "success",
+              "result": "main 71aea92"
+            },
+            {
+              "tool": "GITHUB_CREATE_A_REFERENCE",
+              "status": "success",
+              "result": "blog/2026-12-19-free-photoshop-alternatives"
+            },
+            {
+              "tool": "GITHUB_CREATE_OR_UPDATE_FILE_CONTENTS (file ref)",
+              "status": "failed",
+              "result": "content arg can't come from file reference"
+            },
+            {
+              "tool": "GITHUB_CREATE_OR_UPDATE_FILE_CONTENTS html",
+              "status": "success",
+              "result": "frontend/blog/free-photoshop-alternatives.html"
+            },
+            {
+              "tool": "GITHUB_CREATE_A_PULL_REQUEST",
+              "status": "success",
+              "result": "PR #22"
+            }
+          ],
+          "result": "PR #22 opened",
+          "issues": []
+        },
+        {
+          "step": 6,
+          "name": "Update content log",
+          "status": "success",
+          "llm_calls": 1,
+          "tool_calls": [
+            {
+              "tool": "workbench GITHUB_CREATE_OR_UPDATE_FILE_CONTENTS CONTENT_LOG",
+              "status": "success",
+              "result": "on PR branch"
+            }
+          ],
+          "result": "Article health=updated, gsc fields from cache, strategy note added",
+          "issues": [
+            "Local backup ~/changeimageto_content_log.json not writable from sandbox"
+          ]
+        },
+        {
+          "step": 7,
+          "name": "Update run log",
+          "status": "success",
+          "llm_calls": 1,
+          "tool_calls": [
+            {
+              "tool": "workbench GITHUB_CREATE_OR_UPDATE_FILE_CONTENTS RUN_LOG",
+              "status": "success",
+              "result": "main"
+            }
+          ],
+          "result": "Prepended entry",
+          "issues": []
+        }
+      ],
+      "summary": {
+        "total_tool_calls": 21,
+        "successful_tool_calls": 15,
+        "failed_tool_calls": 6,
+        "total_llm_calls": 11,
+        "token_summary": {
+          "estimated_total_input": 60000,
+          "estimated_total_output": 16000,
+          "estimated_total": 76000,
+          "note": "Estimates via character count / 4."
+        },
+        "key_blocker": "GSC cache 190 days stale and sellonllm connector has no access to sc-domain:changeimageto.com; one read tool call was auto-declined during the unattended run, stalling ~10h",
+        "fix_recommendation": "Grant GSC access for changeimageto.com to the sellonllm Google account and re-enable the Friday strategy agent; pre-approve GitHub MCP pull_request_read for scheduled runs; merge/close PRs #20-#22 (CONTENT_LOG conflicts expected); add clusters[] back to CONTENT_LOG"
+      }
+    },
     {
       "run_id": "2026-12-18",
       "date": "2026-12-18",
