@@ -1,12 +1,210 @@
 {
   "_meta": {
-    "total_runs": 14,
-    "successful_runs": 14,
+    "total_runs": 15,
+    "successful_runs": 15,
     "failed_runs": 0,
-    "last_updated": "2026-12-19",
+    "last_updated": "2026-12-20",
     "note": "Runs 2026-05-31 through 2026-06-07 were not logged at runtime; reconstructed from CONTENT_LOG. From 2026-06-09 onward, entries written automatically."
   },
   "runs": [
+    {
+      "run_id": "2026-12-20",
+      "date": "2026-12-20",
+      "started_at": "2026-12-20T09:05:01Z",
+      "completed_at": "2026-12-20T09:32:22Z",
+      "duration_minutes": 27.4,
+      "status": "success",
+      "action_type": "UPDATE",
+      "priority_level": "A",
+      "article_slug": "canva-vs-photopea",
+      "article_title": "Canva vs Photopea (2026): Which Free Editor Should You Use?",
+      "target_keyword": "canva vs photopea",
+      "cluster": "comparisons-alternatives",
+      "gsc_signal": {
+        "position": 6.9,
+        "impressions": 2108,
+        "clicks": 1,
+        "ctr": 0.05
+      },
+      "pr_url": "https://github.com/vipulawl/changeimageto/pull/23",
+      "pr_number": 23,
+      "article_size_bytes": 23877,
+      "steps": [
+        {
+          "step": 1,
+          "name": "Load memory",
+          "status": "success",
+          "llm_calls": 2,
+          "tool_calls": [
+            {
+              "tool": "github_mcp.get_file_contents CONTENT_LOG",
+              "status": "success",
+              "result": "15 articles, no clusters[]"
+            },
+            {
+              "tool": "github_mcp.get_file_contents GSC_CACHE",
+              "status": "success",
+              "result": "cached 2026-06-12, 191 days old"
+            },
+            {
+              "tool": "github_mcp.get_file_contents STRATEGY/RUN_LOG/TOPIC_QUEUE",
+              "status": "success",
+              "result": "11 clusters in STRATEGY.json; 14 runs"
+            },
+            {
+              "tool": "bash ~/changeimageto_github_token.txt",
+              "status": "failed",
+              "result": "token not in sandbox"
+            }
+          ],
+          "result": "Stale cache used",
+          "issues": [
+            "GSC cache 191 days old"
+          ]
+        },
+        {
+          "step": 2,
+          "name": "Pick action",
+          "status": "success",
+          "llm_calls": 1,
+          "tool_calls": [
+            {
+              "tool": "sellonllm.find_ranking_opportunities",
+              "status": "failed",
+              "result": "No Search Console access to sc-domain:changeimageto.com"
+            },
+            {
+              "tool": "github_mcp.list_pull_requests",
+              "status": "success",
+              "result": "PRs #20-#22 open"
+            }
+          ],
+          "result": "Priority A: canva-vs-photopea (health critical_ctr, pos 6.9, 2108 impr, 0.05% CTR). free-photoshop-alternatives / change-image-background-color-online skipped (in PRs #22/#21).",
+          "issues": []
+        },
+        {
+          "step": 3,
+          "name": "Audit + research",
+          "status": "success",
+          "llm_calls": 2,
+          "tool_calls": [
+            {
+              "tool": "github_mcp.get_file_contents frontend/blog/canva-vs-photopea.html",
+              "status": "success",
+              "result": "1147 words"
+            },
+            {
+              "tool": "github_mcp.get_file_contents frontend/blog/photopea-vs-canva.html",
+              "status": "success",
+              "result": "duplicate page, self-canonical"
+            },
+            {
+              "tool": "WebSearch x5",
+              "status": "success",
+              "result": "SERP, Canva/Photopea pricing, Affinity by Canva, Photopea AI"
+            }
+          ],
+          "result": "Cannibalization, short title, inconsistent dates, stale pricing, no Affinity/AI coverage, broken quality-checker link",
+          "issues": []
+        },
+        {
+          "step": 4,
+          "name": "Write article",
+          "status": "success",
+          "llm_calls": 2,
+          "tool_calls": [
+            {
+              "tool": "bash build.py",
+              "status": "success",
+              "result": "23,877 bytes, ~1,200 words, 7 FAQs, JSON-LD valid"
+            }
+          ],
+          "result": "Rewritten article",
+          "issues": []
+        },
+        {
+          "step": 5,
+          "name": "Push PR",
+          "status": "success",
+          "llm_calls": 3,
+          "tool_calls": [
+            {
+              "tool": "GITHUB_GET_A_REFERENCE",
+              "status": "success",
+              "result": "main 55cd5e4"
+            },
+            {
+              "tool": "GITHUB_CREATE_A_REFERENCE",
+              "status": "success",
+              "result": "blog/2026-12-20-canva-vs-photopea"
+            },
+            {
+              "tool": "GITHUB_CREATE_OR_UPDATE_FILE_CONTENTS (file ref)",
+              "status": "failed",
+              "result": "content arg can't come from file reference"
+            },
+            {
+              "tool": "workbench GITHUB_CREATE_OR_UPDATE_FILE_CONTENTS x3",
+              "status": "success",
+              "result": "article, photopea-vs-canva canonical, CONTENT_LOG"
+            },
+            {
+              "tool": "GITHUB_CREATE_A_PULL_REQUEST",
+              "status": "success",
+              "result": "PR #23"
+            }
+          ],
+          "result": "PR #23 opened",
+          "issues": []
+        },
+        {
+          "step": 6,
+          "name": "Update content log",
+          "status": "success",
+          "llm_calls": 1,
+          "tool_calls": [
+            {
+              "tool": "workbench GITHUB_CREATE_OR_UPDATE_FILE_CONTENTS CONTENT_LOG",
+              "status": "success",
+              "result": "on PR branch"
+            }
+          ],
+          "result": "health=updated, gsc fields from cache, strategy note",
+          "issues": [
+            "Local backup ~/changeimageto_content_log.json not reachable from sandbox"
+          ]
+        },
+        {
+          "step": 7,
+          "name": "Update run log",
+          "status": "success",
+          "llm_calls": 1,
+          "tool_calls": [
+            {
+              "tool": "workbench GITHUB_CREATE_OR_UPDATE_FILE_CONTENTS RUN_LOG",
+              "status": "success",
+              "result": "main"
+            }
+          ],
+          "result": "Prepended entry",
+          "issues": []
+        }
+      ],
+      "summary": {
+        "total_tool_calls": 22,
+        "successful_tool_calls": 19,
+        "failed_tool_calls": 3,
+        "total_llm_calls": 12,
+        "token_summary": {
+          "estimated_total_input": 70000,
+          "estimated_total_output": 18000,
+          "estimated_total": 88000,
+          "note": "Estimates via character count / 4."
+        },
+        "key_blocker": "GSC cache 191 days stale; sellonllm GSC connector still has no access to sc-domain:changeimageto.com; Friday strategy agent not running",
+        "fix_recommendation": "Grant GSC access for changeimageto.com to the sellonllm Google account and re-enable the Friday strategy agent; merge PRs #20-#23 in order (CONTENT_LOG conflicts expected); consider 301 photopea-vs-canva -> canva-vs-photopea; add clusters[] back to CONTENT_LOG"
+      }
+    },
     {
       "run_id": "2026-12-19",
       "date": "2026-12-19",
